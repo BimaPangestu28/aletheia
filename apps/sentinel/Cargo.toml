@@ -1,0 +1,69 @@
+[package]
+name = "sentinel"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance log collector for Aletheia"
+authors = ["Aletheia Team"]
+license = "MIT"
+
+[dependencies]
+# Web framework
+axum = { version = "0.7", features = ["macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "compression-gzip"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Kafka/Redpanda client
+rdkafka = { version = "0.36", features = ["cmake-build", "ssl-vendored"] }
+
+# HTTP client (for ClickHouse validation)
+reqwest = { version = "0.12", features = ["json"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# UUID generation
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Configuration
+config = "0.14"
+dotenvy = "0.15"
+
+# Validation
+validator = { version = "0.18", features = ["derive"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Hashing (for API key validation)
+sha2 = "0.10"
+hex = "0.4"
+
+# Metrics
+metrics = "0.23"
+metrics-exporter-prometheus = "0.15"
+
+# Graceful shutdown
+tokio-util = "0.7"
+
+[dev-dependencies]
+# Testing
+tokio-test = "0.4"
+axum-test = "16"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

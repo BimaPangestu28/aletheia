@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+target/
+bin/
+
+# Generated
+*.generated.*
+*.min.*
+
+# Lock files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Turbo
+.turbo/
+
+# Coverage
+coverage/
+
+# Rust/Go files (handled by their own formatters)
+apps/sentinel/**/*.rs
+apps/core/**/*.go
+packages/sdk-go/**/*.go
